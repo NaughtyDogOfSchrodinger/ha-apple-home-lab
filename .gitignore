@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/purifier.py
+!/test_purifier.py
+!/examples/
+!/examples/laundry.yaml
+!/examples/bridge.yaml
