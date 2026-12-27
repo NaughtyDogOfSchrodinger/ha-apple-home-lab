@@ -1,0 +1,25 @@
+# 在测试实例的 configuration.yaml 中合并这两段。所有输入都是模拟值。
+input_select:
+  lab_washer_phase:
+    name: 模拟洗衣机阶段
+    options:
+      - idle
+      - washing
+      - rinsing
+      - spinning
+      - finished
+      - disconnected
+    initial: idle
+
+template:
+  - binary_sensor:
+      - name: 洗衣机运行
+        default_entity_id: binary_sensor.lab_washer_running
+        unique_id: apple_home_lab_washer_running_v1
+        device_class: occupancy
+        availability: >-
+          {{ states('input_select.lab_washer_phase') in
+             ['idle', 'washing', 'rinsing', 'spinning', 'finished'] }}
+        state: >-
+          {{ states('input_select.lab_washer_phase') in
+             ['washing', 'rinsing', 'spinning'] }}

@@ -1,0 +1,11 @@
+# 可选，仅供新测试桥使用。确认名字与端口没有被占用，先核对实体 ID。
+# 如果已在 UI 配置网桥，直接在原桥中选择这一个传感器即可。
+homekit:
+  - name: Laundry Lab
+    port: 21128
+    filter:
+      include_entities:
+        - binary_sensor.lab_washer_running
+    entity_config:
+      binary_sensor.lab_washer_running:
+        name: 洗衣机运行
